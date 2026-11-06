@@ -42,7 +42,7 @@ def top_errors(lines, n):
             errors[message] += 1
     result = []
     for message in errors:
-        resuly.append([message, errors[message]])
+        result.append([message, errors[message]])
     result.sort(key = lambda x: (-x[1], x[0]))
     return result[:n]
 

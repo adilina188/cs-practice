@@ -9,15 +9,14 @@ try:
             try:
                 event = parse_event(line)
                 events.append(parse_event(line))
-                print(parse_event(line))
             except ValueError:
                 continue
     counts = count_levels(lines)
     errors = top_errors(lines, 3)
-    total = len(events)
+    total = counts["ERROR"] + counts["BROKEN"] + counts["WARNING"] + counts["INFO"] + counts["DEBUG"]
 
     print(total)
-    print(counts["ERRORS"])
+    print(counts["ERROR"])
     print(counts["BROKEN"])
 
     report = format_report(counts, errors)
