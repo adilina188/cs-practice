@@ -1,23 +1,12 @@
-# def parse_event(line):
-#     line = line.strip()
-#     if not line:
-#         raise ValueError("Пустая строка")
-#     parts = line.split(maxsplit=2)
-#     if len(parts) != 3:
-#         raise ValueError("Неверный формат")
-#     time = parts[0]
-#     level = parts[1]
-#     message = parts[2]
-#     if level not in ("DEBUG", "INFO", "WARNING", "ERROR"):
-#         raise ValueError("Неизвестный уровень")
-#     return {"time": time,"level": level,"message": message}
 def parse_event(line):
     line = line.split(' ')
-    if len(line) >= 3:
+    if len(line) < 3:
+        raise ValueError("Неверный формат")
+    else:
         time, level, *message = line
         message =' '.join(message).strip()
         year = time.split('-')
-        if level not in ("ERROR", "WARNING","INFO","DEBUG"):
+        if level not in ("ERROR","WARNING","INFO","DEBUG","BROKEN"):
             raise ValueError("Неизвестный уровень")
         if not(year[0].isdigit()):
             raise ValueError("Неверный формат времени")
@@ -35,3 +24,33 @@ def count_levels(lines):
         except ValueError:
             counts["BROKEN"] += 1
     return counts
+
+def top_errors(lines, n):
+    errors = {}
+    for line in lines:
+        if not line.strip():
+            continue
+        
+        parts = line.split(' ', 2)
+        if len(parts) < 3:
+            continue
+        if parts[1] == "ERROR":
+            event = parse_event(line)
+            message = event["message"]
+            if message not in errors:
+                errors[message] = 0
+            errors[message] += 1
+    result = []
+    for message in errors:
+        resuly.append([message, errors[message]])
+    result.sort(key = lambda x: (-x[1], x[0]))
+    return result[:n]
+
+def format_report(counts, errors):
+    report = "Отчет по журналу\n\n"
+    for level in sorted(counts):
+        report += level + ": " + str(counts[level]) + "\n"
+    report += "\nЧастые ошибки: \n"
+    for error in errors:
+        report += "- " + error[0] + " - " + str(error[1]) + "\n"
+    return report
