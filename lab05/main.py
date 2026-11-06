@@ -1,13 +1,12 @@
 from logstats import parse_event, count_levels, top_errors, format_report
-
+filename = input().strip()
 events = []
 lines = []
 try:
-    with open('events.log', 'r', encoding = 'utf-8') as file :
+    with open(filename, 'r', encoding = 'utf-8') as file :
         for line in file:
             lines.append(line)
             try:
-                event = parse_event(line)
                 events.append(parse_event(line))
             except ValueError:
                 continue
