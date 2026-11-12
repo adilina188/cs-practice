@@ -1,26 +1,27 @@
 from logstats import parse_event, count_levels, top_errors, format_report
-filename = input().strip()
-events = []
-lines = []
 try:
-    with open(filename, 'r', encoding = 'utf-8') as file :
-        for line in file:
-            lines.append(line)
-            try:
-                events.append(parse_event(line))
-            except ValueError:
-                continue
-    counts = count_levels(lines)
-    errors = top_errors(lines, 3)
-    total = counts["ERROR"] + counts["BROKEN"] + counts["WARNING"] + counts["INFO"] + counts["DEBUG"]
+    file_name = input('введите имя файла:').strip()
+except KeyboardInterrupt:
+    print('n\Ввод прерван пользователем.')
 
-    print(total)
-    print(counts["ERROR"])
-    print(counts["BROKEN"])
+with open(file_name, 'r', encoding = 'utf-8') as log:
+    counts = count_levels(log)
 
-    report = format_report(counts, errors)
-    with open('report.txt', 'w', encoding = 'utf-8') as file:
-        file.write(report)
-except FileNotFoundError:
-    print("Файл не найден")
-    
+with open(file_name, 'r', encoding = 'utf-8') as log:
+    errors = top_errors(log, 3)
+total = 0
+
+for level in counts:
+    total += counts[level]
+
+error_count = counts['ERROR']
+broken = counts['BROKEN']
+
+print(total)
+print(error_count)
+print(broken)
+
+report = format_report(counts, errors)
+
+with open('report.txt', 'w', encoding = 'utf-8') as file:
+    file.write(report)
