@@ -90,6 +90,6 @@ def merge_by_key(rows, extra, key='id'):
         result.append(new_row)
  
     return result
- 
+
 def records_to_json(records):
     return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
