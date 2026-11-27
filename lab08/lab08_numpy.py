@@ -114,8 +114,6 @@ print("Исходная матрица:")
 print(matrix)
 
 
-# Задание 6. Изменение формы
-
 numbers = np.arange(0, 12)
 table = numbers.reshape(3, 4)
 transposed = table.T
