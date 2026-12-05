@@ -1,7 +1,7 @@
 import numpy as np
 
 def make_hours():
-    return np.arange(0.0, 22.0, 3)
+    return np.arange(0, 22, 3)
 
 def vector_report(values):
     return {
@@ -19,18 +19,20 @@ def change_vector(values):
     return vector
 
 def cap_above(values, limit):
-    values[values > limit] = limit
-    return values
+    val_new = values.copy()
+    val_new[val_new > limit] = limit
+    return val_new
 
 def celsius_to_fahrenheit(values):
-    return values * 9 / 5 + 32
+    val_new = values.copy()
+    return val_new * 9 / 5 + 32
 
 values = make_hours()
-# print(arr)
-# print(vector_report(arr))
-# print(change_vector(arr))
-# print(cap_above(arr, 7.0))
-# print(celsius_to_fahrenheit(arr))
+print(arr)
+print(vector_report(arr))
+print(change_vector(arr))
+print(cap_above(arr, 7.0))
+print(celsius_to_fahrenheit(arr))
 
 # arr_new = change_vector(arr)
 # print(arr)
