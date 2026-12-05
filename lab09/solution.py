@@ -25,11 +25,13 @@ def cap_above(values, limit):
 def celsius_to_fahrenheit(values):
     return values * 9 / 5 + 32
 
-arr = make_hours()
+values = make_hours()
+# print(arr)
 # print(vector_report(arr))
-# print(celsius_to_fahrenheit(arr))
 # print(change_vector(arr))
 # print(cap_above(arr, 7.0))
-arr_new = change_vector(arr)
-print(arr)
-print(arr_new)
+# print(celsius_to_fahrenheit(arr))
+
+# arr_new = change_vector(arr)
+# print(arr)
+# print(arr_new)
