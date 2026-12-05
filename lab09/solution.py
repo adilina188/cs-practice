@@ -1,15 +1,15 @@
 import numpy as np
 
 def make_hours():
-    return np.arange(0, 22, 3)
+    return np.arange(0, 22, 3).tolist()
 
 def vector_report(values):
     return {
         "third" : values[2],
         "last" : values[-1], 
-        "middle" : values[2:6].tolist(),
-        "every_second" : values[::2].tolist(),
-        "reserved" : values[::-1].tolist()
+        "middle" : values[2:6],
+        "every_second" : values[::2],
+        "reserved" : values[::-1]
     }
 
 def change_vector(values):
@@ -27,12 +27,12 @@ def celsius_to_fahrenheit(values):
     val_new = values.copy()
     return val_new * 9 / 5 + 32
 
-# values = make_hours()
-# print(arr)
-# print(vector_report(arr))
-# print(change_vector(arr))
-# print(cap_above(arr, 7.0))
-# print(celsius_to_fahrenheit(arr))
+arr = make_hours()
+print(arr)
+print(vector_report(arr))
+print(change_vector(arr))
+print(cap_above(arr, 7.0))
+print(celsius_to_fahrenheit(arr))
 
 # arr_new = change_vector(arr)
 # print(arr)
