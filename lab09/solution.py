@@ -4,7 +4,7 @@ def make_hours():
     return np.arange(0, 22, 3).tolist()
 
 def vector_report(values):
-    values = np.assaray(values, dtype=float)
+    values = np.asarray(values, dtype=float)
 
     return {
         "third" : values[2].item(),
@@ -15,7 +15,7 @@ def vector_report(values):
     }
 
 def change_vector(values):
-    values = np.assaray(values, dtype=float)
+    values = np.asarray(values, dtype=float)
     vector = values.copy()
 
     vector[2:5] = 99
@@ -23,13 +23,13 @@ def change_vector(values):
     return vector.tolist()
 
 def cap_above(values, limit):
-    values = np.assaray(values, dtype=float)
+    values = np.asarray(values, dtype=float)
     val_new = values.copy()
     val_new[val_new > limit] = limit
     return val_new.tolist()
 
 def celsius_to_fahrenheit(values):
-    values = np.assaray(values, dtype=float)
+    values = np.asarray(values, dtype=float)
     val_new = values.copy()
     return (val_new * 9 / 5 + 32).tolist()
 
