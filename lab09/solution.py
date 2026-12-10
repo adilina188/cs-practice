@@ -11,7 +11,7 @@ def vector_report(values):
         "last" : values[-1].item(), 
         "middle" : values[2:6].tolist(),
         "every_second" : values[::2].tolist(),
-        "reserved" : values[::-1].tolist()
+        "reversed" : values[::-1].tolist()
     }
 
 def change_vector(values):
