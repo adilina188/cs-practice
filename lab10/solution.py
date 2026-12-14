@@ -11,7 +11,8 @@ def rectangle(matrix, row_start, row_stop, column_start, column_stop):
 def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
     matrix = np.asarray(matrix, dtype=float)
     matrix_new = matrix.copy()
-    return (matrix_new[row_start:row_stop, column_start:column_stop] = value).tolist()
+    matrix_new[row_start:row_stop, column_start:column_stop] = value
+    return matrix_new.tolist()
 
 def matrix_vector_product(matrix, vector):
     matrix = np.asarray(matrix, dtype=float)
