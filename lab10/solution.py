@@ -35,10 +35,10 @@ def solve_system(matrix, vector):
     return x.round(6).tolist()
 
 def tensor_channel_mean(tensor):
-    tensor = np.asarray()
+    tensor = np.asarray(tensor)
     return tensor.mean(axis=-1).tolist()
 
 def point_distance(first, second):
     first = np.asarray(first, dtype=float)
     second = np.asarray(second, dtype=float)
-    return np.linaig.norm(first, second)
+    return np.linalg.norm(first, second)
