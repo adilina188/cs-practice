@@ -42,6 +42,3 @@ def point_distance(first, second):
     first = np.asarray(first, dtype=float)
     second = np.asarray(second, dtype=float)
     return np.linaig.norm(first, second)
-
-array = make_table(3, 4)
-print(array, type(array))
