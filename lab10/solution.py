@@ -6,13 +6,12 @@ def make_table(rows, columns):
 
 def rectangle(matrix, row_start, row_stop, column_start, column_stop):
     matrix = np.asarray(matrix, dtype=float)
-    return matrix[row_start:row_stop, column_start:column_stop]
+    return matrix[row_start:row_stop, column_start:column_stop].tolist()
 
 def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
     matrix = np.asarray(matrix, dtype=float)
     matrix_new = matrix.copy()
-    res = matrix_new[row_start:row_stop, column_start:column_stop] == value
-    return res.tolist()
+    return (matrix_new[row_start:row_stop, column_start:column_stop] = value).tolist()
 
 def matrix_vector_product(matrix, vector):
     matrix = np.asarray(matrix, dtype=float)
@@ -32,7 +31,7 @@ def solve_system(matrix, vector):
     matrix = np.asarray(matrix, dtype=float)
     vector = np.asarray(vector, dtype=float)
     x = np.linalg.solve(matrix, vector)
-    return round(x, 6).tolist()
+    return x.round(6).tolist()
 
 def tensor_channel_mean(tensor):
     tensor = np.asarray()
