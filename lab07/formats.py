@@ -42,10 +42,10 @@ def parse_settings(lines):
             elif value.lower() == 'false' or value.lower() == 'no':
                 value = False
             else:
-                try:
-                    value = float(value.replace(',', '.'))
-                except ValueError:
-                    pass
+                # try:
+                value = float(value.replace(',', '.'))
+                # except ValueError:
+                #     pass
  
             settings[key].append(value)
  
@@ -64,10 +64,10 @@ def parse_settings(lines):
                 elif value.lower() == 'false' or value.lower() == 'no':
                     value = False
                 else:
-                    try:
-                        value = float(value.replace(',', '.'))
-                    except ValueError:
-                        pass
+                    # try:
+                    value = float(value.replace(',', '.'))
+                    # except ValueError:
+                    #     pass
  
                 settings[key] = value
  
