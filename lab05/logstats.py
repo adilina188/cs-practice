@@ -54,7 +54,7 @@ def top_errors(lines, n):
     return result[:n]
 
 def format_report(counts, errors):
-    report = "Отчет по журналу\n\n"
+    report = "Отчёт по журналу\n\n"
 
     for level in sorted(counts):
         report += level + ": " + str(counts[level]) + "\n"
