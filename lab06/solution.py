@@ -1,18 +1,17 @@
 def count_by_extension(paths):
     result = {}
     for path in paths:
-        if "/" in path:
-            name = path.split("/")[-1]
+        name = path.split("/")[-1]
 
-            if "." in name:
-                extension = name.rsplit(".", 1)[1].lower()
-            else:
-                extension = ""
+        if "." in name:
+            extension = name.rsplit(".")[-1].lower()
+        else:
+            extension = ""
         
-            if extension in result:
-                result[extension] += 1
-            else:
-                result[extension] = 1
+        if extension in result:
+            result[extension] += 1
+        else:
+            result[extension] = 1
     return result
 
 def deepest_path(paths):
