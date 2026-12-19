@@ -3,7 +3,7 @@ def parse_record(line):
     if len(parts) != 3:
         raise ValueError("В записи должно быть три поля")
     city = parts[0].strip() # strip() - удаление лишних  пробелов
-    temp = parts[1].strip()
+    temp = parts[1].strip().replace(',', '.')
     date = parts[2].strip()
     if city == "" or date == "":
         raise ValueError("Город и дата должны быть заполнены") # вызывается ошибка если дата или город пустые

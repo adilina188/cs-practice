@@ -1,18 +1,18 @@
 def count_by_extension(paths):
     result = {}
-
     for path in paths:
-        name = path.split("/")[-1]
+        if "/" in path:
+            name = path.split("/")[-1]
 
-        if "." in name:
-            extension = name.rsplit(".", 1)[1].lower()
-        else:
-            extension = ""
+            if "." in name:
+                extension = name.rsplit(".", 1)[1].lower()
+            else:
+                extension = ""
         
-        if extension in result:
-            result[extension] += 1
-        else:
-            result[extension] = 1
+            if extension in result:
+                result[extension] += 1
+            else:
+                result[extension] = 1
     return result
 
 def deepest_path(paths):
@@ -24,8 +24,7 @@ def deepest_path(paths):
     for path in paths:
         if path.count("/") > deepest.count("/"):
             deepest = path
-        elif path.count("/") == deepest.count("/"):
-            deepest = path
+
     return deepest
 
 def human_size(n_bytes):

@@ -1,6 +1,8 @@
 from logstats import parse_event, count_levels, top_errors, format_report
+import sys
+
 try:
-    file_name = input('введите имя файла:').strip()
+    file_name = sys.stdin.read().strip()
 except KeyboardInterrupt:
     print('n\Ввод прерван пользователем.')
 

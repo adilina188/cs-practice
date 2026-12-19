@@ -59,7 +59,7 @@ def format_report(counts, errors):
     for level in sorted(counts):
         report += level + ": " + str(counts[level]) + "\n"
     
-    report += "\nЧастые ошибки: \n"
+    report += "\nЧастые ошибки:\n"
     for error in errors:
         report += "- " + error[0] + " - " + str(error[1]) + "\n"
     return report
